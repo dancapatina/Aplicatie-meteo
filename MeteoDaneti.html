@@ -555,7 +555,8 @@ const OM_MODELS=[
   {id:'ukmo_seamless',             lbl:'UK Met Office',      flag:'🇬🇧', weight:1.5, type:'global'},   // UKV 2km la York/UK, Global 10km în rest
   {id:'bom_access_global',         lbl:'ACCESS-G AUS',       flag:'🇦🇺', weight:1.0, type:'global'},
   // ── Modele regionale (mare rezoluție) ─────────────────────────────────────
-  {id:'knmi_seamless',             lbl:'KNMI HARMONIE',      flag:'🇳🇱', weight:2.5, type:'regional'},  // ~5.5 km, acoperă România
+  {id:'knmi_seamless',             lbl:'KNMI HARMONIE',      flag:'🇳🇱', weight:2.5, type:'regional'},  // ~5.5 km, folosit pt Benelux/nordul Germaniei + restul Europei (nu mai e în setul RO)
+  {id:'chmi_aladin_seamless',      lbl:'CHMI ALADIN',        flag:'🇨🇿', weight:2.5, type:'regional'},  // 1-2.3 km, acoperă România+Bulgaria, domeniu activ (nu marginal ca KNMI)
   {id:'italia_meteo_arpae_icon_2i',lbl:'ItaliaMeteo ICON-2I',flag:'🇮🇹', weight:2.0, type:'regional', days:3}, // doar Italia/sudul Europei
   {id:'geosphere_seamless',        lbl:'GeoSphere Austria',  flag:'🇦🇹', weight:2.0, type:'regional'},
   {id:'dmi_seamless',              lbl:'DMI Denmark Harm.',  flag:'🇩🇰', weight:1.5, type:'regional'},
@@ -3208,11 +3209,13 @@ function updateToggleBtns(){
 function inBox(lat,lon,latMin,latMax,lonMin,lonMax){return lat>=latMin&&lat<=latMax&&lon>=lonMin&&lon<=lonMax;}
 function bestIdsFor(lat,lon){
   // ── SE Europa / România (Oltenia: Craiova, Daneti, Raieti) ───────────────
-  // 6 surse: ECMWF ENS + ICON EPS (ancore) + ECMWF IFS 9km + KNMI HARMONIE (regional fin)
+  // 6 surse: ECMWF ENS + ICON EPS (ancore) + ECMWF IFS 9km + CHMI ALADIN (regional fin)
   //          + ARPEGE Europa (independent francez) + ECMWF AIFS (perspectivă AI)
   // ICON determinist e eliminat — ens_icon îl reprezintă (corelație).
+  // KNMI înlocuit cu ALADIN (03.12.2026): ALADIN acoperă România+Bulgaria ca domeniu activ
+  // (2.3km), nu la marginea grilei ca KNMI (5.5km, centrat pe Olanda/Belgia).
   if(inBox(lat,lon,42.5,48.5,19,30))
-    return['ens_ecmwf','ens_icon','ecmwf_ifs','knmi_seamless','meteofrance_arpege_europe','ecmwf_aifs025'];
+    return['ens_ecmwf','ens_icon','ecmwf_ifs','chmi_aladin_seamless','meteofrance_arpege_europe','ecmwf_aifs025'];
 
   // ── Regatul Unit & Irlanda — 5 surse ─────────────────────────────────────
   // UKMO (sursa țării, UKV 2km) + ECMWF ENS/ICON EPS (ancore) + ECMWF IFS + AIFS
